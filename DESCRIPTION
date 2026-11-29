@@ -1,6 +1,6 @@
 Package: pacificmapsR
 Title: Mapping Pacific country spatial data
-Version: 0.0.1
+Version: 0.1.0
 Authors@R: 
     c(person("Mark", "Padgham", , "mark.padgham@email.com", role = c("aut")),
     person("Elle", "Saber", , "Elle.Saber@anu.edu.au", role = c("aut")),
@@ -33,3 +33,4 @@ Suggests:
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 Config/roxygen2/version: 8.0.0
+LazyData: true

@@ -25,24 +25,42 @@ pak::pak("JayaniLakshika/pacificmapsR")
 
 ## Issues mainly we addressed
 
+## Getting boundary data
+
+Admin boundaries are downloaded from the [Pacific Data
+Hub](https://pacificdata.org/data/) with `pac_download_admin()`. See
+which admin levels and years exist for a country with
+`pac_admin_resources()`.
+
+``` r
+pac_admin_resources("Kiribati")
+
+# Most recent enumeration areas, thinned and returned as an sf object
+kir <- pac_download_admin("Kiribati", admin = "eaid")
+```
+
+## Issues mainly we addressed
+
 ``` r
 library(pacificmapsR)
 library(patchwork)
+
+cache <- file.path(tempdir(), "pacificmapsR")
 ```
 
 - To shift objects on the oneside of the dateline
 
 ``` r
 ## Problem
-dd_old <- sf::st_read(here::here("data/2010_PHC_Kiribati_EnumArea_3832.geojson"), quiet = TRUE)
-plot_pr1 <- plot_ejson_map(dd_old) +
+kir_raw <- pac_download_admin("Kiribati", admin = "eaid", year = 2010, dest = cache)
+plot_pr1 <- plot_ejson_map(kir_raw) +
   ggplot2::ggtitle("Issue")
 ```
 
 ``` r
 ## Fixed
-dd <- read_ejson(here::here("data/2010_PHC_Kiribati_EnumArea_3832.geojson"))
-plot_sol1 <- plot_ejson_map(dd) +
+kir <- read_ejson(kir_raw)
+plot_sol1 <- plot_ejson_map(kir) +
   ggplot2::ggtitle("Solution")
 ```
 
@@ -51,24 +69,24 @@ plot_pr1 + plot_sol1 +
   plot_layout(nrow = 2)
 ```
 
-<img src="man/figures/README-unnamed-chunk-5-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-5-1.png" alt="" width="100%" />
 
 - Changes the coordinate reference system which solves the axis label
   problem
 
 ``` r
 ## Problem
-dd_old <- sf::st_read(here::here("data/2007_PHC_Fiji_EnumArea_32760.geojson"), quiet = TRUE) |>
-      sf::st_shift_longitude() ## To shift objects on the oneside of the dateline
-  
-plot_pr2 <- plot_ejson_map(dd_old) +
-  ggplot2::ggtitle("Issue")  
+fji_raw <- pac_download_admin("Fiji", admin = "eaid", year = 2007, dest = cache) |>
+  sf::st_shift_longitude() ## To shift objects on the oneside of the dateline
+
+plot_pr2 <- plot_ejson_map(fji_raw) +
+  ggplot2::ggtitle("Issue")
 ```
 
 ``` r
 ## Fixed
-dd <- read_ejson(here::here("data/2007_PHC_Fiji_EnumArea_32760.geojson"))
-plot_sol2 <- plot_ejson_map(dd) +
+fji <- read_ejson(fji_raw)
+plot_sol2 <- plot_ejson_map(fji) +
   ggplot2::ggtitle("Solution")
 ```
 
@@ -77,4 +95,4 @@ plot_pr2 + plot_sol2 +
   plot_layout(ncol = 2)
 ```
 
-<img src="man/figures/README-unnamed-chunk-8-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
