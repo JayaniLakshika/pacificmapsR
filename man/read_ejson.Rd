@@ -2,16 +2,18 @@
 % Please edit documentation in R/read_ejson.R
 \name{read_ejson}
 \alias{read_ejson}
-\title{Read an EJSON file}
+\title{Read an EJSON file or prepare an sf object for plotting}
 \usage{
 read_ejson(path)
 }
 \arguments{
-\item{path}{Path to the EJSON file}
+\item{path}{Path to the EJSON file, or an sf object (for example from
+\code{\link[=pac_download_admin]{pac_download_admin()}}).}
 }
 \value{
 A list or sf object
 }
 \description{
-Read an EJSON file
+Shifts longitudes so objects on either side of the dateline are together,
+and reprojects to EPSG:3994.
 }

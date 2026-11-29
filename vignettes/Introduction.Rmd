@@ -18,20 +18,48 @@ knitr::opts_chunk$set(
 library(pacificmapsR)
 ```
 
+Boundaries come from the Pacific Data Hub, so the chunks below need an internet connection and only run when `NOT_CRAN=true`.
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(eval = identical(Sys.getenv("NOT_CRAN"), "true"))
+cache <- file.path(tempdir(), "pacificmapsR")
+```
+
+## Finding data
+
+`pac_admin_resources()` lists the admin levels (the `admin` code) and years available for a country.
+
 ```{r}
-dd <- read_ejson(here::here("data/2010_PHC_Kiribati_EnumArea_3832.geojson"))
+pac_admin_resources("Kiribati")
+```
+
+## Kiribati
+
+`pac_download_admin()` downloads one admin level for one country, using the most recent year by default, thins the geometry and returns an sf object.
+
+```{r}
+kir <- pac_download_admin("Kiribati", admin = "eaid", dest = cache)
+kir
+```
+
+`read_ejson()` also accepts an sf object. It shifts across the dateline and reprojects before plotting.
+
+```{r}
+kir |>
+  read_ejson() |>
+  plot_ejson_map()
+```
+
+## Fiji
+
+A specific year and thinning amount can be requested.
+
+```{r}
+fji <- pac_download_admin("Fiji", admin = "eaid", year = 2007, keep = 0.05, dest = cache)
 ```
 
 ```{r}
-plot_ejson_map(dd)
+fji |>
+  read_ejson() |>
+  plot_ejson_map()
 ```
-
-```{r}
-dd <- read_ejson(here::here("data/2007_PHC_Fiji_EnumArea_32760.geojson"))
-```
-
-```{r}
-plot_ejson_map(dd)
-```
-
-
