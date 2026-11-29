@@ -11,10 +11,16 @@ vignette: >
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
-  eval = identical(Sys.getenv("NOT_CRAN"), "true"),
   fig.width = 7,
   fig.height = 4
 )
+
+# Run the code that downloads data unless this is R CMD check without NOT_CRAN=true,
+# or there is no internet connection
+online <- tryCatch(curl::has_internet(), error = function(e) FALSE)
+in_check <- nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")) &&
+  !identical(Sys.getenv("NOT_CRAN"), "true")
+knitr::opts_chunk$set(eval = online && !in_check)
 ```
 
 ```{r setup}
@@ -25,7 +31,7 @@ library(sf)
 cache <- file.path(tempdir(), "pacificmapsR")
 ```
 
-Boundaries come from the Pacific Data Hub, so the chunks below need an internet connection and only run when `NOT_CRAN=true`.
+Boundaries come from the Pacific Data Hub, so the chunks below need an internet connection. They are skipped during `R CMD check` unless `NOT_CRAN=true`.
 
 ## Pulling Samoa and Tonga
 

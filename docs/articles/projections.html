@@ -70,10 +70,12 @@
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/JayaniLakshika/pacificmapsR" class="external-link">pacificmapsR</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://r-spatial.github.io/sf/" class="external-link">sf</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE</span></span>
 <span></span>
 <span><span class="va">cache</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"pacificmapsR"</span><span class="op">)</span></span></code></pre></div>
 <p>Boundaries come from the Pacific Data Hub, so the chunks below need
-an internet connection and only run when <code>NOT_CRAN=true</code>.</p>
+an internet connection. They are skipped during <code>R CMD check</code>
+unless <code>NOT_CRAN=true</code>.</p>
 <div class="section level2">
 <h2 id="pulling-samoa-and-tonga">Pulling Samoa and Tonga<a class="anchor" aria-label="anchor" href="#pulling-samoa-and-tonga"></a>
 </h2>
@@ -81,7 +83,21 @@ an internet connection and only run when <code>NOT_CRAN=true</code>.</p>
 countries have a district level, <code>did</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pac_admin_resources.html">pac_admin_resources</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Samoa"</span>, <span class="st">"Tonga"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">format</span> <span class="op">==</span> <span class="st">"GeoJSON"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">iso3c</span>, <span class="va">year</span>, <span class="va">admin</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">format</span> <span class="op">==</span> <span class="st">"GeoJSON"</span>, select <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">iso3c</span>, <span class="va">year</span>, <span class="va">admin</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 11 × 3</span></span></span>
+<span><span class="co">#&gt;    iso3c  year admin</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> TON    <span style="text-decoration: underline;">2</span>016 blkid</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> TON    <span style="text-decoration: underline;">2</span>016 vid  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> TON    <span style="text-decoration: underline;">2</span>016 did  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> TON    <span style="text-decoration: underline;">2</span>016 dvid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> TON    <span style="text-decoration: underline;">2</span>011 blkid</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> TON    <span style="text-decoration: underline;">2</span>011 vid  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> TON    <span style="text-decoration: underline;">2</span>011 dsid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> TON    <span style="text-decoration: underline;">2</span>011 dvid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> WSM    <span style="text-decoration: underline;">2</span>011 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> WSM    <span style="text-decoration: underline;">2</span>011 did  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> WSM    <span style="text-decoration: underline;">2</span>011 rid</span></span></code></pre></div>
 <p><code><a href="../reference/pac_download_admin.html">pac_download_admin()</a></code> returns the most recent year for
 the chosen level, thinned and in EPSG:4326.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
@@ -92,7 +108,24 @@ the chosen level, thinned and in EPSG:4326.</p>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">samoa</span><span class="op">[</span>, <span class="st">"geometry"</span><span class="op">]</span>, country <span class="op">=</span> <span class="st">"Samoa"</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/transform.html" class="external-link">transform</a></span><span class="op">(</span><span class="va">tonga</span><span class="op">[</span>, <span class="st">"geometry"</span><span class="op">]</span>, country <span class="op">=</span> <span class="st">"Tonga"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">pacific</span></span></code></pre></div>
+<span><span class="va">pacific</span></span>
+<span><span class="co">#&gt; Simple feature collection with 66 features and 1 field</span></span>
+<span><span class="co">#&gt; Geometry type: GEOMETRY</span></span>
+<span><span class="co">#&gt; Dimension:     XY</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: -175.6252 ymin: -21.45648 xmax: -171.4245 ymax: -13.44034</span></span>
+<span><span class="co">#&gt; Geodetic CRS:  WGS 84</span></span>
+<span><span class="co">#&gt; First 10 features:</span></span>
+<span><span class="co">#&gt;    country                       geometry</span></span>
+<span><span class="co">#&gt; 1    Samoa POLYGON ((-171.6967 -13.861...</span></span>
+<span><span class="co">#&gt; 2    Samoa POLYGON ((-171.952 -13.8153...</span></span>
+<span><span class="co">#&gt; 3    Samoa MULTIPOLYGON (((-172.0504 -...</span></span>
+<span><span class="co">#&gt; 4    Samoa POLYGON ((-171.9759 -13.880...</span></span>
+<span><span class="co">#&gt; 5    Samoa POLYGON ((-171.9313 -13.883...</span></span>
+<span><span class="co">#&gt; 6    Samoa MULTIPOLYGON (((-172.0504 -...</span></span>
+<span><span class="co">#&gt; 7    Samoa POLYGON ((-171.5996 -14.042...</span></span>
+<span><span class="co">#&gt; 8    Samoa POLYGON ((-171.5461 -14.002...</span></span>
+<span><span class="co">#&gt; 9    Samoa POLYGON ((-171.4926 -14.039...</span></span>
+<span><span class="co">#&gt; 10   Samoa POLYGON ((-171.4325 -14.032...</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="one-map-several-projections">One map, several projections<a class="anchor" aria-label="anchor" href="#one-map-several-projections"></a>
@@ -159,12 +192,14 @@ true scale at the equator.</td>
 </h3>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">nm</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">crs_list</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu">map_country</span><span class="op">(</span><span class="va">samoa</span>, <span class="st">"Samoa"</span>, <span class="va">nm</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="projections_files/figure-html/maps-samoa-1.png" class="r-plt" alt="" width="672"><img src="projections_files/figure-html/maps-samoa-2.png" class="r-plt" alt="" width="672"><img src="projections_files/figure-html/maps-samoa-3.png" class="r-plt" alt="" width="672"><img src="projections_files/figure-html/maps-samoa-4.png" class="r-plt" alt="" width="672"></p>
 </div>
 <div class="section level3">
 <h3 id="tonga">Tonga<a class="anchor" aria-label="anchor" href="#tonga"></a>
 </h3>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">for</span> <span class="op">(</span><span class="va">nm</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">crs_list</span><span class="op">)</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="fu">map_country</span><span class="op">(</span><span class="va">tonga</span>, <span class="st">"Tonga"</span>, <span class="va">nm</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<p><img src="projections_files/figure-html/maps-tonga-1.png" class="r-plt" alt="" width="672"><img src="projections_files/figure-html/maps-tonga-2.png" class="r-plt" alt="" width="672"><img src="projections_files/figure-html/maps-tonga-3.png" class="r-plt" alt="" width="672"><img src="projections_files/figure-html/maps-tonga-4.png" class="r-plt" alt="" width="672"></p>
 <p>The Equal Earth projection is intended for small-scale maps, such as
 the whole Pacific. At the scale of a single country, the differences
 between projections are small, but they matter when comparing the areas
@@ -184,9 +219,11 @@ island identifier, so islands are found from the geometry, and
 crude, so a larger <code>keep</code> helps here.</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/pac_plot_islands.html">pac_plot_islands</a></span><span class="op">(</span><span class="va">samoa</span><span class="op">)</span></span></code></pre></div>
+<p><img src="projections_files/figure-html/islands-samoa-1.png" class="r-plt" alt="" width="672"></p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">tonga_detail</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pac_download_admin.html">pac_download_admin</a></span><span class="op">(</span><span class="st">"Tonga"</span>, admin <span class="op">=</span> <span class="st">"did"</span>, keep <span class="op">=</span> <span class="fl">0.3</span>, dest <span class="op">=</span> <span class="va">cache</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/pac_plot_islands.html">pac_plot_islands</a></span><span class="op">(</span><span class="va">tonga_detail</span>, min_area <span class="op">=</span> <span class="fl">1</span>, ncol <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></code></pre></div>
+<p><img src="projections_files/figure-html/islands-tonga-1.png" class="r-plt" alt="" width="672"></p>
 </div>
 <div class="section level2">
 <h2 id="what-equal-area-changes">What equal area changes<a class="anchor" aria-label="anchor" href="#what-equal-area-changes"></a>
@@ -206,7 +243,13 @@ measures on the flat map.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/tapply.html" class="external-link">tapply</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html" class="external-link">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/geos_measures.html" class="external-link">st_area</a></span><span class="op">(</span><span class="va">pacific</span><span class="op">)</span><span class="op">)</span>, <span class="va">pacific</span><span class="op">$</span><span class="va">country</span>, <span class="va">sum</span><span class="op">)</span> <span class="op">/</span> <span class="fl">1e6</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>`Spherical` <span class="op">=</span> <span class="va">reference</span>, <span class="va">areas</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>`Spherical` <span class="op">=</span> <span class="va">reference</span>, <span class="va">areas</span><span class="op">)</span>, <span class="fl">0</span><span class="op">)</span></span>
+<span><span class="co">#&gt;       Spherical Plate carree (EPSG:4326) Mercator 41 (EPSG:3994)</span></span>
+<span><span class="co">#&gt; Samoa      2843                     2843                    1714</span></span>
+<span><span class="co">#&gt; Tonga       503                      503                     326</span></span>
+<span><span class="co">#&gt;       PDC Mercator (EPSG:3832) Equal Earth Asia-Pacific (EPSG:8859)</span></span>
+<span><span class="co">#&gt; Samoa                     3001                                 2833</span></span>
+<span><span class="co">#&gt; Tonga                      570                                  501</span></span></code></pre></div>
 <p>The plate carree row matches the spherical reference because
 <code>sf</code> measures longitude and latitude data on the sphere, not
 on the flat grid.</p>

@@ -5,12 +5,14 @@
 library(pacificmapsR)
 library(ggplot2)
 library(sf)
+#> Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE
 
 cache <- file.path(tempdir(), "pacificmapsR")
 ```
 
 Boundaries come from the Pacific Data Hub, so the chunks below need an
-internet connection and only run when `NOT_CRAN=true`.
+internet connection. They are skipped during `R CMD check` unless
+`NOT_CRAN=true`.
 
 ## Pulling Samoa and Tonga
 
@@ -21,6 +23,20 @@ countries have a district level, `did`.
 
 pac_admin_resources(c("Samoa", "Tonga")) |>
   subset(format == "GeoJSON", select = c(iso3c, year, admin))
+#> # A tibble: 11 × 3
+#>    iso3c  year admin
+#>    <chr> <int> <chr>
+#>  1 TON    2016 blkid
+#>  2 TON    2016 vid  
+#>  3 TON    2016 did  
+#>  4 TON    2016 dvid 
+#>  5 TON    2011 blkid
+#>  6 TON    2011 vid  
+#>  7 TON    2011 dsid 
+#>  8 TON    2011 dvid 
+#>  9 WSM    2011 eaid 
+#> 10 WSM    2011 did  
+#> 11 WSM    2011 rid
 ```
 
 [`pac_download_admin()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_download_admin.md)
@@ -37,6 +53,23 @@ pacific <- rbind(
   transform(tonga[, "geometry"], country = "Tonga")
 )
 pacific
+#> Simple feature collection with 66 features and 1 field
+#> Geometry type: GEOMETRY
+#> Dimension:     XY
+#> Bounding box:  xmin: -175.6252 ymin: -21.45648 xmax: -171.4245 ymax: -13.44034
+#> Geodetic CRS:  WGS 84
+#> First 10 features:
+#>    country                       geometry
+#> 1    Samoa POLYGON ((-171.6967 -13.861...
+#> 2    Samoa POLYGON ((-171.952 -13.8153...
+#> 3    Samoa MULTIPOLYGON (((-172.0504 -...
+#> 4    Samoa POLYGON ((-171.9759 -13.880...
+#> 5    Samoa POLYGON ((-171.9313 -13.883...
+#> 6    Samoa MULTIPOLYGON (((-172.0504 -...
+#> 7    Samoa POLYGON ((-171.5996 -14.042...
+#> 8    Samoa POLYGON ((-171.5461 -14.002...
+#> 9    Samoa POLYGON ((-171.4926 -14.039...
+#> 10   Samoa POLYGON ((-171.4325 -14.032...
 ```
 
 ## One map, several projections
@@ -79,12 +112,16 @@ map_country <- function(x, country, crs_name) {
 for (nm in names(crs_list)) print(map_country(samoa, "Samoa", nm))
 ```
 
+![](projections_files/figure-html/maps-samoa-1.png)![](projections_files/figure-html/maps-samoa-2.png)![](projections_files/figure-html/maps-samoa-3.png)![](projections_files/figure-html/maps-samoa-4.png)
+
 ### Tonga
 
 ``` r
 
 for (nm in names(crs_list)) print(map_country(tonga, "Tonga", nm))
 ```
+
+![](projections_files/figure-html/maps-tonga-1.png)![](projections_files/figure-html/maps-tonga-2.png)![](projections_files/figure-html/maps-tonga-3.png)![](projections_files/figure-html/maps-tonga-4.png)
 
 The Equal Earth projection is intended for small-scale maps, such as the
 whole Pacific. At the scale of a single country, the differences between
@@ -108,11 +145,15 @@ so a larger `keep` helps here.
 pac_plot_islands(samoa)
 ```
 
+![](projections_files/figure-html/islands-samoa-1.png)
+
 ``` r
 
 tonga_detail <- pac_download_admin("Tonga", admin = "did", keep = 0.3, dest = cache)
 pac_plot_islands(tonga_detail, min_area = 1, ncol = 4)
 ```
+
+![](projections_files/figure-html/islands-tonga-1.png)
 
 ## What equal area changes
 
@@ -135,6 +176,12 @@ areas <- vapply(
 reference <- tapply(as.numeric(st_area(pacific)), pacific$country, sum) / 1e6
 
 round(cbind(`Spherical` = reference, areas), 0)
+#>       Spherical Plate carree (EPSG:4326) Mercator 41 (EPSG:3994)
+#> Samoa      2843                     2843                    1714
+#> Tonga       503                      503                     326
+#>       PDC Mercator (EPSG:3832) Equal Earth Asia-Pacific (EPSG:8859)
+#> Samoa                     3001                                 2833
+#> Tonga                      570                                  501
 ```
 
 The plate carree row matches the spherical reference because `sf`

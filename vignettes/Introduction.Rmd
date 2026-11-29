@@ -18,10 +18,15 @@ knitr::opts_chunk$set(
 library(pacificmapsR)
 ```
 
-Boundaries come from the Pacific Data Hub, so the chunks below need an internet connection and only run when `NOT_CRAN=true`.
+Boundaries come from the Pacific Data Hub, so the chunks below need an internet connection. They are skipped during `R CMD check` unless `NOT_CRAN=true`.
 
 ```{r, include = FALSE}
-knitr::opts_chunk$set(eval = identical(Sys.getenv("NOT_CRAN"), "true"))
+# Run the code that downloads data unless this is R CMD check without NOT_CRAN=true,
+# or there is no internet connection
+online <- tryCatch(curl::has_internet(), error = function(e) FALSE)
+in_check <- nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")) &&
+  !identical(Sys.getenv("NOT_CRAN"), "true")
+knitr::opts_chunk$set(eval = online && !in_check)
 cache <- file.path(tempdir(), "pacificmapsR")
 ```
 
@@ -100,3 +105,30 @@ real_map + hex_map + plot_layout(guides = "collect")
 ```
 
 The hexagon map is not to scale, and the layout comes from the sugarbag allocation, so hexagons can be shifted from their real position, especially where countries are close together. It is best for comparing units rather than measuring distance.
+
+## One hexagon per country
+
+The same idea works at country level, which needs no download. `pacific_countries` holds one outline per country, and `pacific_hex_country` holds one hexagon per country. The hexagons are bigger than the unit-level ones and do not need to adjoin. Here both are coloured by country, so the colours link each hexagon to its country.
+
+```{r hex-countries, eval = TRUE, fig.width = 7, fig.height = 6}
+library(ggplot2)
+library(patchwork)
+
+# Outline in the fill colour so very small islands remain visible
+choropleth <- ggplot(pacific_countries) +
+  geom_sf(aes(fill = iso3c, colour = iso3c), linewidth = 0.4) +
+  theme_void() +
+  theme(legend.position = "none") +
+  ggtitle("Choropleth")
+
+tile_map <- pac_plot_hex(pacific_hex_country, colour = "white") +
+  geom_text(aes(x = hex_long, y = hex_lat, label = iso3c), size = 3) +
+  theme(legend.position = "none") +
+  ggtitle("Hexagon tile map")
+
+choropleth / tile_map
+```
+
+Colours match between the two maps, and each hexagon is labelled with its ISO3 country code.
+
+On the choropleth, the smallest countries are barely visible next to a spread-out country such as Kiribati. Giving each country one hexagon makes every country equally easy to see, at the cost of the true sizes and positions.

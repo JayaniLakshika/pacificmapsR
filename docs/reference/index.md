@@ -12,8 +12,12 @@
   : Plot the Pacific hexagon tile map
 - [`pac_plot_islands()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_plot_islands.md)
   : Plot each island separately in a patchwork grid
+- [`pacific_countries`](https://jayanilakshika.github.io/pacificmapsR/reference/pacific_countries.md)
+  : Pacific country outlines
 - [`pacific_hex`](https://jayanilakshika.github.io/pacificmapsR/reference/pacific_hex.md)
   : Hexagon tile map of Pacific admin units
+- [`pacific_hex_country`](https://jayanilakshika.github.io/pacificmapsR/reference/pacific_hex_country.md)
+  : Hexagon tile map with one hexagon per country
 - [`plot_ejson_map()`](https://jayanilakshika.github.io/pacificmapsR/reference/plot_ejson_map.md)
   : Plot a map from EJSON
 - [`read_ejson()`](https://jayanilakshika.github.io/pacificmapsR/reference/read_ejson.md)

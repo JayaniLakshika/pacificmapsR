@@ -21,6 +21,10 @@
   single Pacific-wide grid with sugarbag. Longitudes are on a 0-360
   scale so that countries either side of the dateline are contiguous. It
   is built by `data-raw/pacific_hex.R`.
+- `pacific_countries` (one dissolved, thinned outline per country) and
+  `pacific_hex_country` (one hexagon per country, not adjoining) are new
+  data sets for country-level maps, built by the same script as
+  `pacific_hex`.
 - [`pac_plot_hex()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_plot_hex.md)
   plots `pacific_hex`, with options to filter by country and fill by a
   variable, and it shifts longitudes back to -180 to 180 where needed.
@@ -41,15 +45,18 @@
   Earth Asia-Pacific (EPSG:8859), a comparison of areas under each
   projection, and per-island panels.
 - The Introduction vignette has a new section comparing real boundaries
-  with the hexagon tile map for Samoa.
+  with the hexagon tile map for Samoa, and another comparing a country
+  choropleth with a one-hexagon-per-country tile map.
 - Examples that need internet access are wrapped in `\dontrun{}`, and
-  vignette code that downloads data only runs when `NOT_CRAN=true`.
+  vignette code that downloads data runs whenever there is an internet
+  connection, but is skipped during `R CMD check` unless
+  `NOT_CRAN=true`.
 
 ### Package infrastructure
 
 - New dependencies: countrycode, httr2, patchwork, purrr, rmapshaper and
-  tibble in Imports, and withr in Suggests. R (\>= 4.1.0) is now
-  declared.
+  tibble in Imports, and curl and withr in Suggests. R (\>= 4.1.0) is
+  now declared.
 - New tests for admin and year selection (with mocked API responses),
   island splitting, `pacific_hex`,
   [`pac_plot_hex()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_plot_hex.md)

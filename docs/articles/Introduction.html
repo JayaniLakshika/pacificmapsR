@@ -69,14 +69,24 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/JayaniLakshika/pacificmapsR" class="external-link">pacificmapsR</a></span><span class="op">)</span></span></code></pre></div>
 <p>Boundaries come from the Pacific Data Hub, so the chunks below need
-an internet connection and only run when <code>NOT_CRAN=true</code>.</p>
+an internet connection. They are skipped during <code>R CMD check</code>
+unless <code>NOT_CRAN=true</code>.</p>
 <div class="section level2">
 <h2 id="finding-data">Finding data<a class="anchor" aria-label="anchor" href="#finding-data"></a>
 </h2>
 <p><code><a href="../reference/pac_admin_resources.html">pac_admin_resources()</a></code> lists the admin levels (the
 <code>admin</code> code) and years available for a country.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pac_admin_resources.html">pac_admin_resources</a></span><span class="op">(</span><span class="st">"Kiribati"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/pac_admin_resources.html">pac_admin_resources</a></span><span class="op">(</span><span class="st">"Kiribati"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 6 × 7</span></span></span>
+<span><span class="co">#&gt;   dataset                        year iso3c admin    epsg format  url           </span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> 2010_kir_phc_admin_boundaries  <span style="text-decoration: underline;">2</span>010 KIR   eaid     <span style="text-decoration: underline;">3</span>832 GeoJSON https://pacif…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> 2010_kir_phc_admin_boundaries  <span style="text-decoration: underline;">2</span>010 KIR   vid      <span style="text-decoration: underline;">3</span>832 GeoJSON https://pacif…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> 2010_kir_phc_admin_boundaries  <span style="text-decoration: underline;">2</span>010 KIR   iidbuff  <span style="text-decoration: underline;">3</span>832 GeoJSON https://pacif…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> 2018_kir_hhl_admin_boundaries  <span style="text-decoration: underline;">2</span>018 KIR   eaid     <span style="text-decoration: underline;">3</span>832 GeoJSON https://pacif…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> 2018_kir_hhl_admin_boundaries  <span style="text-decoration: underline;">2</span>018 KIR   vid      <span style="text-decoration: underline;">3</span>832 GeoJSON https://pacif…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> 2018_kir_hhl_admin_boundaries  <span style="text-decoration: underline;">2</span>018 KIR   iid      <span style="text-decoration: underline;">3</span>832 GeoJSON https://pacif…</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="kiribati">Kiribati<a class="anchor" aria-label="anchor" href="#kiribati"></a>
@@ -86,13 +96,33 @@ country, using the most recent year by default, thins the geometry and
 returns an sf object.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kir</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pac_download_admin.html">pac_download_admin</a></span><span class="op">(</span><span class="st">"Kiribati"</span>, admin <span class="op">=</span> <span class="st">"eaid"</span>, dest <span class="op">=</span> <span class="va">cache</span><span class="op">)</span></span>
-<span><span class="va">kir</span></span></code></pre></div>
+<span><span class="va">kir</span></span>
+<span><span class="co">#&gt; Simple feature collection with 391 features and 7 fields</span></span>
+<span><span class="co">#&gt; Geometry type: GEOMETRY</span></span>
+<span><span class="co">#&gt; Dimension:     XY</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: -171.7189 ymin: -2.808701 xmax: 176.8405 ymax: 4.699109</span></span>
+<span><span class="co">#&gt; Geodetic CRS:  WGS 84</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 391 × 8</span></span></span>
+<span><span class="co">#&gt;    east    vid_2018 ea_2018 iid_2018                  geometry iso3c  year admin</span></span>
+<span><span class="co">#&gt;  <span style="color: #BCBCBC;">*</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;POLYGON [°]&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 220400…     <span style="text-decoration: underline;">2</span>204  2.20<span style="color: #949494;">e</span>7       22 ((-157.5525 1.862138, -1… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 010100…      101  1.01<span style="color: #949494;">e</span>6        1 ((169.5244 -0.857263, 16… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 010200…      102  1.02<span style="color: #949494;">e</span>6        1 ((169.5244 -0.857263, 16… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 010300…      103  1.03<span style="color: #949494;">e</span>6        1 ((169.5361 -0.866035, 16… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 020100…      201  2.01<span style="color: #949494;">e</span>6        2 ((172.9794 3.369549, 172… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 020100…      201  2.01<span style="color: #949494;">e</span>6        2 ((172.9825 3.365138, 172… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 020100…      201  2.01<span style="color: #949494;">e</span>6        2 ((172.9868 3.365064, 172… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 020200…      202  2.02<span style="color: #949494;">e</span>6        2 ((172.9719 3.318512, 172… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 030100…      301  3.01<span style="color: #949494;">e</span>6        3 ((172.9559 3.169183, 172… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 030200…      302  3.02<span style="color: #949494;">e</span>6        3 ((172.9129 3.13655, 172.… KIR    <span style="text-decoration: underline;">2</span>018 eaid </span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 381 more rows</span></span></span></code></pre></div>
 <p><code><a href="../reference/read_ejson.html">read_ejson()</a></code> also accepts an sf object. It shifts across
 the dateline and reprojects before plotting.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">kir</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/read_ejson.html">read_ejson</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/plot_ejson_map.html">plot_ejson_map</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="Introduction_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level2">
 <h2 id="fiji">Fiji<a class="anchor" aria-label="anchor" href="#fiji"></a>
@@ -104,6 +134,7 @@ the dateline and reprojects before plotting.</p>
 <code class="sourceCode R"><span><span class="va">fji</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/read_ejson.html">read_ejson</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/plot_ejson_map.html">plot_ejson_map</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<p><img src="Introduction_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level2">
 <h2 id="hexagon-tile-map">Hexagon tile map<a class="anchor" aria-label="anchor" href="#hexagon-tile-map"></a>
@@ -145,10 +176,45 @@ Axes are omitted because hexagon positions are only approximate.</p>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Hexagon tile map"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">real_map</span> <span class="op">+</span> <span class="va">hex_map</span> <span class="op">+</span> <span class="fu"><a href="https://patchwork.data-imaginist.com/reference/plot_layout.html" class="external-link">plot_layout</a></span><span class="op">(</span>guides <span class="op">=</span> <span class="st">"collect"</span><span class="op">)</span></span></code></pre></div>
+<p><img src="Introduction_files/figure-html/hex-samoa-1.png" class="r-plt" alt="" width="768"></p>
 <p>The hexagon map is not to scale, and the layout comes from the
 sugarbag allocation, so hexagons can be shifted from their real
 position, especially where countries are close together. It is best for
 comparing units rather than measuring distance.</p>
+</div>
+<div class="section level2">
+<h2 id="one-hexagon-per-country">One hexagon per country<a class="anchor" aria-label="anchor" href="#one-hexagon-per-country"></a>
+</h2>
+<p>The same idea works at country level, which needs no download.
+<code>pacific_countries</code> holds one outline per country, and
+<code>pacific_hex_country</code> holds one hexagon per country. The
+hexagons are bigger than the unit-level ones and do not need to adjoin.
+Here both are coloured by country, so the colours link each hexagon to
+its country.</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://patchwork.data-imaginist.com" class="external-link">patchwork</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Outline in the fill colour so very small islands remain visible</span></span>
+<span><span class="va">choropleth</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">pacific_countries</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggsf.html" class="external-link">geom_sf</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="va">iso3c</span>, colour <span class="op">=</span> <span class="va">iso3c</span><span class="op">)</span>, linewidth <span class="op">=</span> <span class="fl">0.4</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_void</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Choropleth"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">tile_map</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pac_plot_hex.html">pac_plot_hex</a></span><span class="op">(</span><span class="va">pacific_hex_country</span>, colour <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html" class="external-link">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">hex_long</span>, y <span class="op">=</span> <span class="va">hex_lat</span>, label <span class="op">=</span> <span class="va">iso3c</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">ggtitle</a></span><span class="op">(</span><span class="st">"Hexagon tile map"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">choropleth</span> <span class="op">/</span> <span class="va">tile_map</span></span></code></pre></div>
+<p><img src="Introduction_files/figure-html/hex-countries-1.png" class="r-plt" alt="" width="672"></p>
+<p>Colours match between the two maps, and each hexagon is labelled with
+its ISO3 country code.</p>
+<p>On the choropleth, the smallest countries are barely visible next to
+a spread-out country such as Kiribati. Giving each country one hexagon
+makes every country equally easy to see, at the cost of the true sizes
+and positions.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

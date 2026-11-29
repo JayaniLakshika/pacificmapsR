@@ -29,3 +29,45 @@
 #' ggplot(pacific_hex) +
 #'   geom_sf(aes(fill = iso3c), colour = "white", linewidth = 0.2)
 "pacific_hex"
+
+#' Pacific country outlines
+#'
+#' One outline per country for the 14 countries in [pacific_hex], made by
+#' dissolving the admin units used there. The geometry is thinned, so it is
+#' suitable for small-scale maps. Longitudes are on a 0-360 scale. Built by
+#' `data-raw/pacific_hex.R`.
+#'
+#' @format An sf data frame with 14 rows and 3 columns:
+#' \describe{
+#'   \item{iso3c}{ISO 3166-1 alpha-3 country code.}
+#'   \item{country}{Country name.}
+#'   \item{geometry}{Country outline, EPSG:4326 with longitude 0-360.}
+#' }
+#' @source Boundaries from the Pacific Data Hub, <https://pacificdata.org/data/>.
+#' @seealso [pacific_hex_country] for a hexagon version.
+#' @examples
+#' library(ggplot2)
+#' ggplot(pacific_countries) +
+#'   geom_sf(aes(fill = iso3c, colour = iso3c))
+"pacific_countries"
+
+#' Hexagon tile map with one hexagon per country
+#'
+#' One hexagon for each of the 14 countries in [pacific_countries], placed with
+#' the sugarbag package near the middle of the country's units. The hexagons
+#' are larger than those in [pacific_hex] and do not need to adjoin. Longitudes
+#' are on a 0-360 scale. Built by `data-raw/pacific_hex.R`.
+#'
+#' @format An sf data frame with 14 rows and 5 columns:
+#' \describe{
+#'   \item{iso3c}{ISO 3166-1 alpha-3 country code.}
+#'   \item{country}{Country name.}
+#'   \item{hex_long, hex_lat}{Centre of the hexagon, in degrees (longitude
+#'     0-360).}
+#'   \item{geometry}{Hexagon polygon, EPSG:4326 with longitude 0-360.}
+#' }
+#' @source Boundaries from the Pacific Data Hub, <https://pacificdata.org/data/>.
+#' @seealso [pac_plot_hex()] to plot it.
+#' @examples
+#' pac_plot_hex(pacific_hex_country)
+"pacific_hex_country"

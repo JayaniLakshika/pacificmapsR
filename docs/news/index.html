@@ -50,6 +50,8 @@
 <li>
 <code>pacific_hex</code> is a new data set: a hexagon tile map with one hexagon per admin unit for 14 Pacific countries (323 units), allocated on a single Pacific-wide grid with sugarbag. Longitudes are on a 0-360 scale so that countries either side of the dateline are contiguous. It is built by <code>data-raw/pacific_hex.R</code>.</li>
 <li>
+<code>pacific_countries</code> (one dissolved, thinned outline per country) and <code>pacific_hex_country</code> (one hexagon per country, not adjoining) are new data sets for country-level maps, built by the same script as <code>pacific_hex</code>.</li>
+<li>
 <code><a href="../reference/pac_plot_hex.html">pac_plot_hex()</a></code> plots <code>pacific_hex</code>, with options to filter by country and fill by a variable, and it shifts longitudes back to -180 to 180 where needed.</li>
 </ul></div>
 <div class="section level3">
@@ -61,12 +63,12 @@
 <h3 id="documentation-0-1-0">Documentation<a class="anchor" aria-label="anchor" href="#documentation-0-1-0"></a></h3>
 <ul><li>The README and the Introduction vignette now get their map data with <code><a href="../reference/pac_download_admin.html">pac_download_admin()</a></code> instead of local files.</li>
 <li>New vignette, “Samoa and Tonga in different projections”, showing maps of each country in plate carree, Mercator 41, PDC Mercator and Equal Earth Asia-Pacific (EPSG:8859), a comparison of areas under each projection, and per-island panels.</li>
-<li>The Introduction vignette has a new section comparing real boundaries with the hexagon tile map for Samoa.</li>
-<li>Examples that need internet access are wrapped in <code>\dontrun{}</code>, and vignette code that downloads data only runs when <code>NOT_CRAN=true</code>.</li>
+<li>The Introduction vignette has a new section comparing real boundaries with the hexagon tile map for Samoa, and another comparing a country choropleth with a one-hexagon-per-country tile map.</li>
+<li>Examples that need internet access are wrapped in <code>\dontrun{}</code>, and vignette code that downloads data runs whenever there is an internet connection, but is skipped during <code>R CMD check</code> unless <code>NOT_CRAN=true</code>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="package-infrastructure-0-1-0">Package infrastructure<a class="anchor" aria-label="anchor" href="#package-infrastructure-0-1-0"></a></h3>
-<ul><li>New dependencies: countrycode, httr2, patchwork, purrr, rmapshaper and tibble in Imports, and withr in Suggests. R (&gt;= 4.1.0) is now declared.</li>
+<ul><li>New dependencies: countrycode, httr2, patchwork, purrr, rmapshaper and tibble in Imports, and curl and withr in Suggests. R (&gt;= 4.1.0) is now declared.</li>
 <li>New tests for admin and year selection (with mocked API responses), island splitting, <code>pacific_hex</code>, <code><a href="../reference/pac_plot_hex.html">pac_plot_hex()</a></code> and <code><a href="../reference/read_ejson.html">read_ejson()</a></code> with sf input.</li>
 <li>Fixed <code>R CMD check</code> problems: the <code>LICENSE</code> file is now the short <code>YEAR</code>/<code>COPYRIGHT HOLDER</code> stub, with the full MIT text in <code>LICENSE.md</code>, and <code>.Rbuildignore</code> no longer excludes the whole of <code>inst/</code> (which dropped the built vignettes) or the whole of <code>data/</code>.</li>
 </ul></div>
