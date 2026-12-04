@@ -2,13 +2,16 @@ Package: pacificmapsR
 Title: Mapping Pacific country spatial data
 Version: 0.1.0
 Authors@R: 
-    c(person("Mark", "Padgham", , "mark.padgham@email.com", role = c("aut")),
+    c(
+    person("Dianne", "Cook", , "dicook@monash.edu", role = "aut", comment = c(ORCID = "0000-0002-3813-7155")),
+    person("Mark", "Padgham", , "mark.padgham@email.com", role = c("aut")),
     person("Elle", "Saber", , "Elle.Saber@anu.edu.au", role = c("aut")),
     person("Anna", "Rafferty", , "Anna.Rafferty@asbestossafety.gov.au", role = c("aut")),
-    person("Jayani P.", "Gamage", , "jayanilakshika76@gmail.com", role = c("aut", "cre")))
-Description: What the package does (one paragraph).
+    person("Jayani P.", "Gamage", , "jayanilakshika76@gmail.com", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-6265-6481")))
+Description: Tools for mapping spatial data from Pacific Island countries, where standard mapping workflows often fail. Administrative boundaries (such as villages and enumeration areas) are retrieved from the Pacific Data Hub <https://pacificdata.org/data/>, simplified, and returned as 'sf' objects. Longitudes are shifted so that territories on both sides of the 180th meridian are plotted together, and a suitable coordinate reference system is set to give correct axis labels. Small, widely scattered islands can be plotted in separate panels. The package also includes hexagon tile maps and country outlines for 14 Pacific countries, so that results can be compared across the region.
 License: MIT + file LICENSE
-URL: https://github.com/JayaniLakshika/pacificmapsR
+URL: https://jayanilakshika.github.io/pacificmapsR
 BugReports: https://github.com/JayaniLakshika/pacificmapsR/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
@@ -32,5 +35,5 @@ Suggests:
     withr
 Config/testthat/edition: 3
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.1
 LazyData: true

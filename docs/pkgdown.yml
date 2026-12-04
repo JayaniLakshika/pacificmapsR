@@ -1,10 +1,10 @@
-pandoc: '3.10'
-pkgdown: 2.2.1
+pandoc: 3.8.3
+pkgdown: 2.2.0
 pkgdown_sha: ~
 articles:
   Introduction: Introduction.html
   projections: projections.html
-last_built: 2026-12-04T06:55Z
+last_built: 2026-12-04T13:29Z
 urls:
   reference: https://jayanilakshika.github.io/pacificmapsR/reference
   article: https://jayanilakshika.github.io/pacificmapsR/articles
