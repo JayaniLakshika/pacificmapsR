@@ -13,7 +13,7 @@ knitr::opts_chunk$set(
 )
 ```
 
-# pacificmapsR
+# pacificmapsR <a href="https://jayanilakshika.github.io/pacificmapsR/"><img src="man/figures/pacificmapsR-hexsticker.svg" align="right" width="120" alt="pacificmapsR website" /></a>
 
 <!-- badges: start -->
 <!-- badges: end -->

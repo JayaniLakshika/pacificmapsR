@@ -1,4 +1,4 @@
-# pacificmapsR
+# pacificmapsR [![pacificmapsR website](reference/figures/pacificmapsR-hexsticker.svg)](https://jayanilakshika.github.io/pacificmapsR/)
 
 Quickly generating a map of a country is often an easy task. However in
 the wider Pacific region there are many complications. Having a simple

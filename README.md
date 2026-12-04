@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# pacificmapsR
+# pacificmapsR <a href="https://jayanilakshika.github.io/pacificmapsR/"><img src="man/figures/pacificmapsR-hexsticker.svg" align="right" width="120" alt="pacificmapsR website" /></a>
 
 <!-- badges: start -->
 
