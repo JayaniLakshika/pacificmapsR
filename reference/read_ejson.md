@@ -1,6 +1,7 @@
-# Read an EJSON file
+# Read an EJSON file or prepare an sf object for plotting
 
-Read an EJSON file
+Shifts longitudes so objects on either side of the dateline are
+together, and reprojects to EPSG:3994.
 
 ## Usage
 
@@ -12,7 +13,8 @@ read_ejson(path)
 
 - path:
 
-  Path to the EJSON file
+  Path to the EJSON file, or an sf object (for example from
+  [`pac_download_admin()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_download_admin.md)).
 
 ## Value
 
