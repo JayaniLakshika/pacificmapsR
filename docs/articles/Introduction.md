@@ -3,14 +3,24 @@
 ``` r
 
 library(pacificmapsR)
+library(ggplot2)
+library(patchwork)
 ```
 
-Boundaries come from the Pacific Data Hub, so the chunks below need an
-internet connection. They are skipped during `R CMD check` unless
-`NOT_CRAN=true`.
+Mapping the Pacific has some awkward problems. Many countries straddle
+the 180 degree meridian, so a map drawn in longitude and latitude is
+split in two, and small islands are hard to see next to larger ones.
+pacificmapsR downloads boundaries from the Pacific Data Hub and includes
+ready-to-use data sets and plot functions that deal with these problems.
 
-## Finding data
+This vignette shows the code to download boundaries without running it,
+then uses the data sets that come with the package to show what can be
+made.
 
+## Downloading boundaries
+
+The code in this section is not run, because it needs an internet
+connection.
 [`pac_admin_resources()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_admin_resources.md)
 lists the admin levels (the `admin` code) and years available for a
 country.
@@ -18,51 +28,29 @@ country.
 ``` r
 
 pac_admin_resources("Kiribati")
-#> # A tibble: 6 × 7
-#>   dataset                        year iso3c admin    epsg format  url           
-#>   <chr>                         <int> <chr> <chr>   <int> <chr>   <chr>         
-#> 1 2010_kir_phc_admin_boundaries  2010 KIR   eaid     3832 GeoJSON https://pacif…
-#> 2 2010_kir_phc_admin_boundaries  2010 KIR   vid      3832 GeoJSON https://pacif…
-#> 3 2010_kir_phc_admin_boundaries  2010 KIR   iidbuff  3832 GeoJSON https://pacif…
-#> 4 2018_kir_hhl_admin_boundaries  2018 KIR   eaid     3832 GeoJSON https://pacif…
-#> 5 2018_kir_hhl_admin_boundaries  2018 KIR   vid      3832 GeoJSON https://pacif…
-#> 6 2018_kir_hhl_admin_boundaries  2018 KIR   iid      3832 GeoJSON https://pacif…
 ```
 
-## Kiribati
-
 [`pac_download_admin()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_download_admin.md)
-downloads one admin level for one country, using the most recent year by
-default, thins the geometry and returns an sf object.
+downloads one admin level for one country. It uses the most recent year
+by default, thins the geometry and returns an sf object in EPSG:4326.
 
 ``` r
 
-kir <- pac_download_admin("Kiribati", admin = "eaid", dest = cache)
-kir
-#> Simple feature collection with 391 features and 7 fields
-#> Geometry type: GEOMETRY
-#> Dimension:     XY
-#> Bounding box:  xmin: -171.7189 ymin: -2.808701 xmax: 176.8405 ymax: 4.699109
-#> Geodetic CRS:  WGS 84
-#> # A tibble: 391 × 8
-#>    east    vid_2018 ea_2018 iid_2018                  geometry iso3c  year admin
-#>  * <chr>      <int>   <int>    <int>             <POLYGON [°]> <chr> <int> <chr>
-#>  1 220400…     2204  2.20e7       22 ((-157.5525 1.862138, -1… KIR    2018 eaid 
-#>  2 010100…      101  1.01e6        1 ((169.5244 -0.857263, 16… KIR    2018 eaid 
-#>  3 010200…      102  1.02e6        1 ((169.5244 -0.857263, 16… KIR    2018 eaid 
-#>  4 010300…      103  1.03e6        1 ((169.5361 -0.866035, 16… KIR    2018 eaid 
-#>  5 020100…      201  2.01e6        2 ((172.9794 3.369549, 172… KIR    2018 eaid 
-#>  6 020100…      201  2.01e6        2 ((172.9825 3.365138, 172… KIR    2018 eaid 
-#>  7 020100…      201  2.01e6        2 ((172.9868 3.365064, 172… KIR    2018 eaid 
-#>  8 020200…      202  2.02e6        2 ((172.9719 3.318512, 172… KIR    2018 eaid 
-#>  9 030100…      301  3.01e6        3 ((172.9559 3.169183, 172… KIR    2018 eaid 
-#> 10 030200…      302  3.02e6        3 ((172.9129 3.13655, 172.… KIR    2018 eaid 
-#> # ℹ 381 more rows
+kir <- pac_download_admin("Kiribati", admin = "eaid")
+```
+
+A specific year and amount of thinning can be requested. `keep` is the
+proportion of vertices retained, so larger values keep more detail.
+
+``` r
+
+fji <- pac_download_admin("Fiji", admin = "eaid", year = 2007, keep = 0.05)
 ```
 
 [`read_ejson()`](https://jayanilakshika.github.io/pacificmapsR/reference/read_ejson.md)
-also accepts an sf object. It shifts across the dateline and reprojects
-before plotting.
+accepts a file path or an sf object. It shifts longitudes across the
+dateline and reprojects, so the result can be passed straight to
+[`plot_ejson_map()`](https://jayanilakshika.github.io/pacificmapsR/reference/plot_ejson_map.md).
 
 ``` r
 
@@ -71,91 +59,120 @@ kir |>
   plot_ejson_map()
 ```
 
-![](Introduction_files/figure-html/unnamed-chunk-5-1.png)
+## Country outlines
 
-## Fiji
-
-A specific year and thinning amount can be requested.
+The package includes `pacific_countries`, one thinned outline for each
+of 14 countries, with longitudes on a 0 to 360 scale so that nothing is
+split at the dateline. Colour shows the country.
 
 ``` r
 
-fji <- pac_download_admin("Fiji", admin = "eaid", year = 2007, keep = 0.05, dest = cache)
+ggplot(pacific_countries) +
+  geom_sf(aes(fill = iso3c, colour = iso3c), linewidth = 0.4) +
+  labs(fill = NULL) +
+  guides(colour = "none") +
+  theme_minimal()
 ```
 
+![](Introduction_files/figure-html/countries-choropleth-1.png)
+
+The same outlines can be drawn in a different projection by giving
+[`coord_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html) a CRS.
+Equal Earth Asia-Pacific (EPSG:8859) is an equal-area projection centred
+on 150 degrees east. The [Samoa and Tonga
+vignette](https://jayanilakshika.github.io/pacificmapsR/articles/projections.md)
+compares projections in more detail.
+
 ``` r
 
-fji |>
+ggplot(pacific_countries) +
+  geom_sf(aes(fill = iso3c, colour = iso3c), linewidth = 0.4) +
+  coord_sf(crs = 8859) +
+  labs(fill = NULL) +
+  guides(colour = "none") +
+  theme_minimal()
+```
+
+![](Introduction_files/figure-html/countries-equal-earth-1.png)
+
+## One country
+
+Any one country can be pulled out and passed through
+[`read_ejson()`](https://jayanilakshika.github.io/pacificmapsR/reference/read_ejson.md)
+and
+[`plot_ejson_map()`](https://jayanilakshika.github.io/pacificmapsR/reference/plot_ejson_map.md).
+
+``` r
+
+subset(pacific_countries, iso3c == "FJI") |>
   read_ejson() |>
   plot_ejson_map()
 ```
 
-![](Introduction_files/figure-html/unnamed-chunk-7-1.png)
+![](Introduction_files/figure-html/plot-fiji-1.png)
 
-## Hexagon tile map
-
-Small units can be hard to see on a real map. The `pacific_hex` data set
-has one equal-sized hexagon per admin unit for 14 Pacific countries,
-placed with the sugarbag package so units sit roughly where they really
-are. Its longitudes are on a 0-360 scale, so countries either side of
-the dateline stay together on one map.
-
-Here Samoa’s districts are shown as real boundaries and as hexagons.
-Both are filled by district area, which ranges from about 5 to 290
-square kilometres. On the real map the larger districts take up most of
-the space, while in the hexagon map every district gets the same space.
-Axes are omitted because hexagon positions are only approximate.
+[`pac_plot_islands()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_plot_islands.md)
+splits a country into its islands and draws each one in its own panel,
+largest first. Each panel has its own extent and the area is in the
+title, so small islands are visible.
 
 ``` r
 
-library(ggplot2)
-library(patchwork)
-
-samoa <- pac_download_admin("Samoa", admin = "did", dest = cache)
-samoa$area_km2 <- as.numeric(sf::st_area(samoa)) / 1e6
-
-samoa_hex <- merge(
-  subset(pacific_hex, iso3c == "WSM"),
-  sf::st_drop_geometry(samoa)[, c("did", "area_km2")],
-  by.x = "unit_id", by.y = "did"
-)
-
-scale_area <- scale_fill_viridis_c(name = "Area (km\u00b2)", trans = "log10")
-
-real_map <- ggplot(samoa) +
-  geom_sf(aes(fill = area_km2), colour = "white", linewidth = 0.2) +
-  scale_area +
-  theme_void() +
-  ggtitle("Real boundaries")
-
-# pac_plot_hex() shifts the 0-360 longitudes back to -180 to 180 where needed
-hex_map <- pac_plot_hex(samoa_hex, fill = "area_km2") +
-  scale_area +
-  ggtitle("Hexagon tile map")
-
-real_map + hex_map + plot_layout(guides = "collect")
+subset(pacific_countries, iso3c == "WSM") |>
+  pac_plot_islands()
 ```
 
-![](Introduction_files/figure-html/hex-samoa-1.png)
+![](Introduction_files/figure-html/islands-samoa-1.png)
 
-The hexagon map is not to scale, and the layout comes from the sugarbag
-allocation, so hexagons can be shifted from their real position,
-especially where countries are close together. It is best for comparing
-units rather than measuring distance.
+## Hexagon tile maps
 
-## One hexagon per country
+Small countries and units are hard to see on a real map. The package
+includes hexagon tile maps in which every unit is given the same size
+hexagon, placed roughly where it really is. They were made with the
+sugarbag package.
 
-The same idea works at country level, which needs no download.
-`pacific_countries` holds one outline per country, and
-`pacific_hex_country` holds one hexagon per country. The hexagons are
-bigger than the unit-level ones and do not need to adjoin. Here both are
-coloured by country, so the colours link each hexagon to its country.
+`pacific_hex` has one hexagon per admin unit for 14 countries, and
+[`pac_plot_hex()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_plot_hex.md)
+draws it.
 
 ``` r
 
-library(ggplot2)
-library(patchwork)
+pac_plot_hex()
+```
 
-# Outline in the fill colour so very small islands remain visible
+![](Introduction_files/figure-html/hex-all-1.png)
+
+Particular countries can be selected by name or ISO3 code. Samoa is east
+of the dateline in the 0 to 360 longitudes, and
+[`pac_plot_hex()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_plot_hex.md)
+shifts it back so that it plots normally.
+
+``` r
+
+pac_plot_hex(country = c("Samoa", "Tonga"))
+```
+
+![](Introduction_files/figure-html/hex-samoa-tonga-1.png)
+
+Hexagons can be filled by any column. Here each unit is filled by its
+latitude, as a stand-in for a variable of your own, which can be joined
+onto `pacific_hex` and passed as `data`.
+
+``` r
+
+pac_plot_hex(country = "Vanuatu", fill = "hex_lat") +
+  scale_fill_viridis_c(name = "Hexagon\nlatitude")
+```
+
+![](Introduction_files/figure-html/hex-fill-1.png)
+
+`pacific_hex_country` has one hexagon per country, which does not need
+to adjoin its neighbours. Here it is next to the choropleth of the same
+countries, with matching colours. Each hexagon is labelled with its ISO3
+country code.
+
+``` r
+
 choropleth <- ggplot(pacific_countries) +
   geom_sf(aes(fill = iso3c, colour = iso3c), linewidth = 0.4) +
   theme_void() +
@@ -171,9 +188,6 @@ choropleth / tile_map
 ```
 
 ![](Introduction_files/figure-html/hex-countries-1.png)
-
-Colours match between the two maps, and each hexagon is labelled with
-its ISO3 country code.
 
 On the choropleth, the smallest countries are barely visible next to a
 spread-out country such as Kiribati. Giving each country one hexagon

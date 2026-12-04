@@ -6,70 +6,46 @@ library(pacificmapsR)
 library(ggplot2)
 library(sf)
 #> Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE
-
-cache <- file.path(tempdir(), "pacificmapsR")
 ```
 
-Boundaries come from the Pacific Data Hub, so the chunks below need an
-internet connection. They are skipped during `R CMD check` unless
-`NOT_CRAN=true`.
+This vignette compares map projections using Samoa and Tonga. It uses
+`pacific_countries`, the country outlines that come with the package, so
+it does not need to download anything. To use more detailed boundaries,
+such as districts, download them with
+[`pac_download_admin()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_download_admin.md),
+for example `pac_download_admin("Samoa", admin = "did")`. See the
+Introduction vignette.
 
-## Pulling Samoa and Tonga
+## Samoa and Tonga
 
-Admin level codes differ by country, so first check what exists. Both
-countries have a district level, `did`.
+`pacific_countries` has longitudes on a 0 to 360 scale. Samoa and Tonga
+are both just east of the dateline, which ggplot2 cannot label as a
+graticule when the whole extent is above 180 degrees, so they are
+shifted back to -180 to 180 first.
 
 ``` r
 
-pac_admin_resources(c("Samoa", "Tonga")) |>
-  subset(format == "GeoJSON", select = c(iso3c, year, admin))
-#> # A tibble: 11 × 3
-#>    iso3c  year admin
-#>    <chr> <int> <chr>
-#>  1 TON    2016 blkid
-#>  2 TON    2016 vid  
-#>  3 TON    2016 did  
-#>  4 TON    2016 dvid 
-#>  5 TON    2011 blkid
-#>  6 TON    2011 vid  
-#>  7 TON    2011 dsid 
-#>  8 TON    2011 dvid 
-#>  9 WSM    2011 eaid 
-#> 10 WSM    2011 did  
-#> 11 WSM    2011 rid
-```
+back_to_180 <- function(x) {
+  geometry <- st_geometry(x) - c(360, 0)
+  st_crs(geometry) <- st_crs(x)
+  st_set_geometry(x, geometry)
+}
 
-[`pac_download_admin()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_download_admin.md)
-returns the most recent year for the chosen level, thinned and in
-EPSG:4326.
+samoa <- back_to_180(subset(pacific_countries, iso3c == "WSM"))
+tonga <- back_to_180(subset(pacific_countries, iso3c == "TON"))
 
-``` r
-
-samoa <- pac_download_admin("Samoa", admin = "did", dest = cache)
-tonga <- pac_download_admin("Tonga", admin = "did", dest = cache)
-
-pacific <- rbind(
-  transform(samoa[, "geometry"], country = "Samoa"),
-  transform(tonga[, "geometry"], country = "Tonga")
-)
+pacific <- rbind(samoa[, "country"], tonga[, "country"])
 pacific
-#> Simple feature collection with 66 features and 1 field
-#> Geometry type: GEOMETRY
+#> Simple feature collection with 2 features and 1 field
+#> Geometry type: MULTIPOLYGON
 #> Dimension:     XY
 #> Bounding box:  xmin: -175.6252 ymin: -21.45648 xmax: -171.4245 ymax: -13.44034
 #> Geodetic CRS:  WGS 84
-#> First 10 features:
-#>    country                       geometry
-#> 1    Samoa POLYGON ((-171.6967 -13.861...
-#> 2    Samoa POLYGON ((-171.952 -13.8153...
-#> 3    Samoa MULTIPOLYGON (((-172.0504 -...
-#> 4    Samoa POLYGON ((-171.9759 -13.880...
-#> 5    Samoa POLYGON ((-171.9313 -13.883...
-#> 6    Samoa MULTIPOLYGON (((-172.0504 -...
-#> 7    Samoa POLYGON ((-171.5996 -14.042...
-#> 8    Samoa POLYGON ((-171.5461 -14.002...
-#> 9    Samoa POLYGON ((-171.4926 -14.039...
-#> 10   Samoa POLYGON ((-171.4325 -14.032...
+#> # A tibble: 2 × 2
+#>   country                                                               geometry
+#> * <chr>                                                       <MULTIPOLYGON [°]>
+#> 1 Samoa   (((-171.9189 -13.80482, -171.9224 -13.80416, -171.935 -13.81024, -171…
+#> 2 Tonga   (((-174.411 -19.90508, -174.4152 -19.9112, -174.4103 -19.91434, -174.…
 ```
 
 ## One map, several projections
@@ -137,8 +113,10 @@ islands are visible, but the panels are not drawn to a common scale. The
 area is in each title. Admin files carry no island identifier, so
 islands are found from the geometry, and `min_area` (km^2) drops islets.
 
-Thinning is aggressive by default, which makes small islands look crude,
-so a larger `keep` helps here.
+The outlines in `pacific_countries` are thinned, so the smallest islands
+look crude. Detailed boundaries from
+[`pac_download_admin()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_download_admin.md)
+with a larger `keep` give smoother shapes.
 
 ``` r
 
@@ -149,8 +127,7 @@ pac_plot_islands(samoa)
 
 ``` r
 
-tonga_detail <- pac_download_admin("Tonga", admin = "did", keep = 0.3, dest = cache)
-pac_plot_islands(tonga_detail, min_area = 1, ncol = 4)
+pac_plot_islands(tonga, min_area = 1, ncol = 4)
 ```
 
 ![](projections_files/figure-html/islands-tonga-1.png)
@@ -195,7 +172,7 @@ scale at 41 degrees south, so these islands are much closer to the
 equator than its standard parallel and are shrunk by roughly 35 to 40
 per cent. Equal Earth stays within about half a per cent of the
 spherical reference, with the remainder due to the sphere versus the WGS
-84 ellipsoid and to the thinning of the geometry.
+84 ellipsoid.
 
 Equal-area projections trade away shape, so use Equal Earth when the
 area of places is being compared, for example in choropleths, and a

@@ -37,26 +37,25 @@
 
 ### Documentation
 
-- The README and the Introduction vignette now get their map data with
+- The README now gets its map data with
   [`pac_download_admin()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_download_admin.md)
   instead of local files.
-- New vignette, “Samoa and Tonga in different projections”, showing maps
-  of each country in plate carree, Mercator 41, PDC Mercator and Equal
-  Earth Asia-Pacific (EPSG:8859), a comparison of areas under each
-  projection, and per-island panels.
-- The Introduction vignette has a new section comparing real boundaries
-  with the hexagon tile map for Samoa, and another comparing a country
-  choropleth with a one-hexagon-per-country tile map.
+- The Introduction vignette shows the code for downloading boundaries
+  without running it, and makes its maps from the data sets bundled with
+  the package, so it renders offline.
+- New vignette, “Samoa and Tonga in different projections”, which uses
+  the bundled `pacific_countries` outlines to show maps of each country
+  in plate carree, Mercator 41, PDC Mercator and Equal Earth
+  Asia-Pacific (EPSG:8859), a comparison of areas under each projection,
+  and per-island panels.
 - Examples that need internet access are wrapped in `\dontrun{}`, and
-  vignette code that downloads data runs whenever there is an internet
-  connection, but is skipped during `R CMD check` unless
-  `NOT_CRAN=true`.
+  neither vignette downloads data.
 
 ### Package infrastructure
 
 - New dependencies: countrycode, httr2, patchwork, purrr, rmapshaper and
-  tibble in Imports, and curl and withr in Suggests. R (\>= 4.1.0) is
-  now declared.
+  tibble in Imports, and withr in Suggests. R (\>= 4.1.0) is now
+  declared.
 - New tests for admin and year selection (with mocked API responses),
   island splitting, `pacific_hex`,
   [`pac_plot_hex()`](https://jayanilakshika.github.io/pacificmapsR/reference/pac_plot_hex.md)

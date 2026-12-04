@@ -7,51 +7,38 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
+```{r opts, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>",
   fig.width = 7,
   fig.height = 4
 )
-
-# Run the code that downloads data unless this is R CMD check without NOT_CRAN=true,
-# or there is no internet connection
-online <- tryCatch(curl::has_internet(), error = function(e) FALSE)
-in_check <- nzchar(Sys.getenv("_R_CHECK_PACKAGE_NAME_")) &&
-  !identical(Sys.getenv("NOT_CRAN"), "true")
-knitr::opts_chunk$set(eval = online && !in_check)
 ```
 
 ```{r setup}
 library(pacificmapsR)
 library(ggplot2)
 library(sf)
-
-cache <- file.path(tempdir(), "pacificmapsR")
 ```
 
-Boundaries come from the Pacific Data Hub, so the chunks below need an internet connection. They are skipped during `R CMD check` unless `NOT_CRAN=true`.
+This vignette compares map projections using Samoa and Tonga. It uses `pacific_countries`, the country outlines that come with the package, so it does not need to download anything. To use more detailed boundaries, such as districts, download them with `pac_download_admin()`, for example `pac_download_admin("Samoa", admin = "did")`. See the Introduction vignette.
 
-## Pulling Samoa and Tonga
+## Samoa and Tonga
 
-Admin level codes differ by country, so first check what exists. Both countries have a district level, `did`.
+`pacific_countries` has longitudes on a 0 to 360 scale. Samoa and Tonga are both just east of the dateline, which ggplot2 cannot label as a graticule when the whole extent is above 180 degrees, so they are shifted back to -180 to 180 first.
 
-```{r resources}
-pac_admin_resources(c("Samoa", "Tonga")) |>
-  subset(format == "GeoJSON", select = c(iso3c, year, admin))
-```
+```{r select-countries}
+back_to_180 <- function(x) {
+  geometry <- st_geometry(x) - c(360, 0)
+  st_crs(geometry) <- st_crs(x)
+  st_set_geometry(x, geometry)
+}
 
-`pac_download_admin()` returns the most recent year for the chosen level, thinned and in EPSG:4326.
+samoa <- back_to_180(subset(pacific_countries, iso3c == "WSM"))
+tonga <- back_to_180(subset(pacific_countries, iso3c == "TON"))
 
-```{r download}
-samoa <- pac_download_admin("Samoa", admin = "did", dest = cache)
-tonga <- pac_download_admin("Tonga", admin = "did", dest = cache)
-
-pacific <- rbind(
-  transform(samoa[, "geometry"], country = "Samoa"),
-  transform(tonga[, "geometry"], country = "Tonga")
-)
+pacific <- rbind(samoa[, "country"], tonga[, "country"])
 pacific
 ```
 
@@ -103,15 +90,14 @@ The Equal Earth projection is intended for small-scale maps, such as the whole P
 
 `pac_plot_islands()` dissolves the boundaries, splits them into islands and draws each in its own panel, largest first. Every panel has its own extent, so small islands are visible, but the panels are not drawn to a common scale. The area is in each title. Admin files carry no island identifier, so islands are found from the geometry, and `min_area` (km^2) drops islets.
 
-Thinning is aggressive by default, which makes small islands look crude, so a larger `keep` helps here.
+The outlines in `pacific_countries` are thinned, so the smallest islands look crude. Detailed boundaries from `pac_download_admin()` with a larger `keep` give smoother shapes.
 
 ```{r islands-samoa, fig.height = 5}
 pac_plot_islands(samoa)
 ```
 
 ```{r islands-tonga, fig.height = 8}
-tonga_detail <- pac_download_admin("Tonga", admin = "did", keep = 0.3, dest = cache)
-pac_plot_islands(tonga_detail, min_area = 1, ncol = 4)
+pac_plot_islands(tonga, min_area = 1, ncol = 4)
 ```
 
 ## What equal area changes
@@ -134,6 +120,6 @@ round(cbind(`Spherical` = reference, areas), 0)
 
 The plate carree row matches the spherical reference because `sf` measures longitude and latitude data on the sphere, not on the flat grid.
 
-The two Mercator projections distort area in opposite directions here. PDC Mercator has true scale at the equator, so areas at 13 to 21 degrees south are inflated, by about 6 to 13 per cent. Mercator 41 has true scale at 41 degrees south, so these islands are much closer to the equator than its standard parallel and are shrunk by roughly 35 to 40 per cent. Equal Earth stays within about half a per cent of the spherical reference, with the remainder due to the sphere versus the WGS 84 ellipsoid and to the thinning of the geometry.
+The two Mercator projections distort area in opposite directions here. PDC Mercator has true scale at the equator, so areas at 13 to 21 degrees south are inflated, by about 6 to 13 per cent. Mercator 41 has true scale at 41 degrees south, so these islands are much closer to the equator than its standard parallel and are shrunk by roughly 35 to 40 per cent. Equal Earth stays within about half a per cent of the spherical reference, with the remainder due to the sphere versus the WGS 84 ellipsoid.
 
 Equal-area projections trade away shape, so use Equal Earth when the area of places is being compared, for example in choropleths, and a conformal projection such as Mercator when local shape and direction matter.
