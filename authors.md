@@ -19,13 +19,13 @@ Source:
 [`DESCRIPTION`](https://github.com/JayaniLakshika/pacificmapsR/blob/main/DESCRIPTION)
 
 Cook D, Padgham M, Saber E, Rafferty A, Gamage J (2026). *pacificmapsR:
-Mapping Pacific country spatial data*. R package version 0.1.0,
-<https://jayanilakshika.github.io/pacificmapsR>.
+Mapping Pacific Country Spatial Data*. R package version 0.1.0,
+<https://jayanilakshika.github.io/pacificmapsR/>.
 
     @Manual{,
-      title = {pacificmapsR: Mapping Pacific country spatial data},
+      title = {pacificmapsR: Mapping Pacific Country Spatial Data},
       author = {Dianne Cook and Mark Padgham and Elle Saber and Anna Rafferty and Jayani P. Gamage},
       year = {2026},
       note = {R package version 0.1.0},
-      url = {https://jayanilakshika.github.io/pacificmapsR},
+      url = {https://jayanilakshika.github.io/pacificmapsR/},
     }
