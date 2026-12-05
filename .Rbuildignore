@@ -10,3 +10,4 @@
 ^data/.*\.geojson$
 _pkgdown.yml
 ^LICENSE\.md$
+^dev$

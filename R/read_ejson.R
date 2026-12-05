@@ -12,6 +12,10 @@ read_ejson <- function(path) {
     return(prepare_sf(path))
   }
 
+  if (!is.character(path) || length(path) != 1 || !file.exists(path)) {
+    stop("File not found: ", path, call. = FALSE)
+  }
+
   raw <- jsonlite::read_json(path, simplifyVector = FALSE)
 
   # If GeoJSON-like structure:
